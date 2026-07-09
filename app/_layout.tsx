@@ -1,6 +1,6 @@
 import { GameProvider } from "@/hooks/game";
 import { LilitaOne_400Regular } from "@expo-google-fonts/lilita-one";
-import { LuckiestGuy_400Regular } from "@expo-google-fonts/luckiest-guy";
+import { PirataOne_400Regular } from "@expo-google-fonts/pirata-one";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
@@ -25,7 +25,7 @@ export default function RootLayout() {
   const [loaded, error] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
     LilitaOne: LilitaOne_400Regular,
-    LuckiestGuy: LuckiestGuy_400Regular,
+    Pirata: PirataOne_400Regular,
     ...FontAwesome.font,
   });
 

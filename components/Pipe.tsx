@@ -26,6 +26,7 @@ export default function Pipe({ gapY, onEnd }: Props) {
   const bottomHeight = height - bottomY;
 
   const translateX = useSharedValue(0);
+  const disabled = useSharedValue(false);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: -translateX.value }],
@@ -55,10 +56,11 @@ export default function Pipe({ gapY, onEnd }: Props) {
         BIRD.x + BIRD.heigth * BIRD.aspectRatio - BIRD.hitBox.right >
          width - translateX && BIRD.x + BIRD.hitBox.left < width - translateX + PIPE_WIDTH;
 
-      const hitTop = birdY < gapY - GAP_SIZE / 2;
-      const hitBottom = birdY + BIRD.heigth > gapY + GAP_SIZE / 2;
+      const hitTop = birdY + BIRD.hitBox.top< gapY - GAP_SIZE / 2;
+      const hitBottom = birdY + BIRD.heigth - BIRD.heigth> gapY + GAP_SIZE / 2;
 
       if (hitX && (hitTop || hitBottom)) {
+        disabled.value = true;
         runOnJS(gameOver)();
       }
     },

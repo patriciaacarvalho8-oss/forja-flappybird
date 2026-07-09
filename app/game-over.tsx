@@ -1,28 +1,31 @@
 import BackgroundSound from "@/components/BackgroundSound";
 import GradientText from "@/components/GradientText";
-import MovingBackground from "@/components/MovingBackground";
-import { LinearGradient } from "expo-linear-gradient";
+import { BIRD } from "@/constants/bird";
+import { useGame } from "@/hooks/game";
 import { Link } from "expo-router";
 import {
   Image,
   ImageBackground,
   StyleSheet,
   Text,
-  TouchableOpacity,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function GameOver() {
+  const { score } = useGame();
+
   return (
     <ImageBackground
-      source={require("@/assets/images/background.png")}
+      source={require("@/assets/images/l.jpg")}
       resizeMode="cover"
       style={styles.background}
     >
-      <BackgroundSound source={require("@/assets/audios/background.mp3")} />
+      <BackgroundSound source={require("@/assets/audios/p.mp3")} 
+      loop={false}/>
       <SafeAreaView style={styles.screen}>
         <GradientText
-          colors={["#FF8A00", "#FFD600"]}
+          colors={["#000000", "#000000"]}
           style={styles.title}
           start={[0, 0]}
           end={[1, 1]}
@@ -30,23 +33,31 @@ export default function GameOver() {
           Game Over
         </GradientText>
 
+
+
+        <View style={styles.score}>
+          <Image
+            source={require("@/assets/images/P.png")}
+            style={styles.bird}
+          />
+          <Text style={styles.scoreText}>{score}</Text>
+          <Image
+            source={require("@/assets/images/be.gif")}
+            style={styles.scoreImage}
+          />
+        </View>
+
         <Link href="/" asChild replace>
-          <TouchableOpacity style={styles.button}>
-            <LinearGradient
-              colors={["#FF8A00", "#FFD600"]}
-              style={styles.buttonGradient}
-            >
-              <Text style={styles.buttonText}>Voltar ao menu</Text>
-            </LinearGradient>
-          </TouchableOpacity>
+          <Image
+            source={require("@/assets/images/o.png")}
+            style={styles.button}
+            resizeMode="contain"
+          />
         </Link>
 
-        <Image
-          source={require("@/assets/images/bird.gif")}
-          style={styles.bird}
-        />
+
+
       </SafeAreaView>
-      <MovingBackground />
     </ImageBackground>
   );
 }
@@ -60,11 +71,12 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
     alignItems: "center",
+    overflow: "hidden"
   },
   title: {
-    fontSize: 50,
+    fontSize: 70,
     marginTop: 30,
-    fontFamily: "LuckiestGuy",
+    fontFamily: "Pirata",
     textShadowColor: "rgba(0, 0, 0, 0.5)",
     textShadowOffset: {
       width: 3,
@@ -74,14 +86,8 @@ const styles = StyleSheet.create({
     paddingRight: 3,
   },
   button: {
-    borderRadius: 100,
-    position: "absolute",
-    top: "50%",
-    shadowColor: "black",
-    shadowOffset: { width: 1, height: 2 },
-    shadowOpacity: 0.5,
-    shadowRadius: 3,
-    elevation: 3,
+    height: 90,
+    marginTop: 20,
   },
   buttonGradient: {
     paddingHorizontal: 20,
@@ -99,11 +105,38 @@ const styles = StyleSheet.create({
     fontFamily: "LilitaOne",
   },
   bird: {
-    width: 70,
-    height: 48,
-    position: "absolute",
-    top: "35%",
-    left: "35%",
+    width: BIRD.heigth * BIRD.aspectRatio,
+    height: BIRD.heigth,
     transform: [{ rotate: "-20deg" }],
+    marginRight: 15,
   },
+  score: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginTop: 20,
+  },
+  scoreImage: {
+    height: 30,
+    width: 30,
+  },
+  scoreText: {
+    fontSize: 50,
+    fontFamily: "Pirata",
+    textShadowColor: "black",
+    textShadowOffset: {
+      width: 1,
+      height: 1,
+    },
+    textShadowRadius: 1,
+    color: "white",
+  },
+  text: {
+    color: "white",
+    fontSize: 20,
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 4,
+    textShadowColor: "black",
+    fontFamily: "Pirata",
+  }
 });

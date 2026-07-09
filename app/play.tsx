@@ -1,7 +1,9 @@
+import BackgroundSound from "@/components/BackgroundSound";
 import Bird from "@/components/Bird";
 import MovingBackground from "@/components/MovingBackground";
 import Pipe from "@/components/Pipe";
 import { DURATION, JUMP } from "@/constants/animation";
+import { BIRD } from "@/constants/bird";
 import { GROUND_HEIGHT } from "@/constants/ground";
 import { CAP_HEIGHT, GAP_SIZE } from "@/constants/pipe";
 import { useGame } from "@/hooks/game";
@@ -23,19 +25,25 @@ interface Obstacle {
   gapY: number;
 }
 
+const { height } = Dimensions.get("window");
+
 export default function Play() {
-  const { height } = Dimensions.get("window");
+
   const { velocity, score, setScore } = useGame();
   const [obstacles, setObstacles] = useState([] as Obstacle[]);
-  const jumpSound = useAudioPlayer(require("@/assets/audios/wing.mp3"));
+  const [started, setStarted] = useState(false)
+
+  const jumpSound = useAudioPlayer(require("@/assets/audios/luffy.mp3"));
   const pointSound = useAudioPlayer(require("@/assets/audios/point.mp3"));
 
   function handleJump() {
+    if (!started) setStarted(true);
+
     velocity.value = JUMP;
     try {
       jumpSound.seekTo(0);
       jumpSound.play();
-    } catch (error) {}
+    } catch (error) { }
   }
 
   function spawnObstacle() {
@@ -51,7 +59,7 @@ export default function Play() {
     try {
       pointSound.seekTo(0);
       pointSound.play();
-    } catch (error) {}
+    } catch (error) { }
   }
 
   function randomGapY() {
@@ -62,20 +70,32 @@ export default function Play() {
   }
 
   useEffect(() => {
-    const interval = setInterval(() => spawnObstacle(), DURATION / 3);
+    if (started) {
+      const interval = setInterval(() => spawnObstacle(), DURATION / 3);
 
-    return () => clearInterval(interval);
-  }, []);
+      return () => clearInterval(interval);
+    }
+
+  }, [started]);
 
   return (
     <ImageBackground
-      source={require("@/assets/images/background.png")}
+      source={require("@/assets/images/Ç.jpg")}
       resizeMode="cover"
       style={styles.background}
     >
+       <BackgroundSound source={require("@/assets/audios/l.mp3")} />
       <Pressable onPress={handleJump} style={styles.background}>
         <SafeAreaView style={styles.screen}>
-          <Bird />
+          {
+            started ? (
+              <Bird />
+            ) : (
+              <Image source={require("@/assets/images/P.png")}
+                style={styles.bird}
+              />
+            )
+          }
 
           {obstacles.map((obstacle) => (
             <Pipe
@@ -88,14 +108,13 @@ export default function Play() {
           <View style={styles.score}>
             <Text style={styles.scoreText}>{score}</Text>
             <Image
-              source={require("@/assets/images/coin.gif")}
+              source={require("@/assets/images/be.gif")}
               style={styles.scoreImage}
             />
           </View>
         </SafeAreaView>
+        <MovingBackground />
       </Pressable>
-
-      <MovingBackground />
     </ImageBackground>
   );
 }
@@ -133,5 +152,13 @@ const styles = StyleSheet.create({
     },
     textShadowRadius: 1,
     color: "white",
+  },
+  bird: {
+    width: BIRD.heigth * BIRD.aspectRatio,
+    height: BIRD.heigth,
+    position: "absolute",
+    left: BIRD.x,
+    top: height / 2
+
   },
 });

@@ -1,6 +1,6 @@
 export const BIRD ={
-    heigth: 36,
-    aspectRatio: 350/ 240,
+    heigth: 48,
+    aspectRatio: 794/ 858,
     x : 100,
 
     hitBox:{

@@ -20,7 +20,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const birdY = useSharedValue(height / 2);
   const velocity = useSharedValue(0);
   const [score, setScore] = useState(0);
-  const hitAudio = useAudioPlayer(require("@/assets/audios/hit.mp3"));
 
   function reset() {
     setScore(0);
@@ -30,10 +29,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   function gameOver(){
     router.replace("/game-over")
-    try{
-      hitAudio.seekTo(0);
-      hitAudio.play();
-    } catch  (error) {}
+    
   }
 
   return (

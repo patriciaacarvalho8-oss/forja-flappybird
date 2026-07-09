@@ -8,11 +8,13 @@ import Animated, {
   runOnJS,
   useAnimatedStyle,
   useFrameCallback,
+  useSharedValue,
 } from "react-native-reanimated";
 
 export default function Bird() {
   const { height } = Dimensions.get("window");
   const { birdY, velocity, gameOver } = useGame();
+  const disabled = useSharedValue(false);
 
   const frame = useFrameCallback((frameInfo) => {
     "worklet";
@@ -24,6 +26,7 @@ export default function Bird() {
 
     if (birdY.value > 
       height - BIRD.heigth + BIRD.hitBox.bottom - GROUND_HEIGHT) {
+        disabled.value = true;
       runOnJS(gameOver)();
     }
 
@@ -50,7 +53,7 @@ export default function Bird() {
 
   return (
     <Animated.Image
-      source={require("@/assets/images/bird.png")}
+      source={require("@/assets/images/P.png")}
       style={[styles.bird, animatedStyle]}
     />
   );

@@ -33,12 +33,12 @@ export default function MovingBackground() {
       <Animated.View style={[styles.container, animatedStyle]}>
         <Image
           style={styles.image}
-          source={require("@/assets/images/ground.png")}
+          source={require("@/assets/images/groud.png")}
           resizeMode="stretch"
         />
         <Image
           style={styles.image}
-          source={require("@/assets/images/ground.png")}
+          source={require("@/assets/images/groud.png")}
           resizeMode="stretch"
         />
       </Animated.View>

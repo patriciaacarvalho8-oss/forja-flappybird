@@ -1,6 +1,6 @@
 import BackgroundSound from "@/components/BackgroundSound";
 import GradientText from "@/components/GradientText";
-import MovingBackground from "@/components/MovingBackground";
+import { BIRD } from "@/constants/bird";
 import { useGame } from "@/hooks/game";
 import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
@@ -18,38 +18,37 @@ export default function Home() {
 
   return (
     <ImageBackground
-      source={require("@/assets/images/background.png")}
+      source={require("@/assets/images/l.jpg")}
       resizeMode="cover"
       style={styles.background}
     >
-      <BackgroundSound source={require("@/assets/audios/background.mp3")} />
+      <BackgroundSound source={require("@/assets/audios/intro.mp3")} />
       <SafeAreaView style={styles.screen}>
         <GradientText
-          colors={["#FF8A00", "#FFD600"]}
+          colors={["#000000", "#000000"]}
           style={styles.title}
           start={[0, 0]}
           end={[1, 1]}
         >
-          Flappy Bird
+          Flappy Luffy
         </GradientText>
 
         <Link href="/play" asChild replace>
           <TouchableOpacity style={styles.button} onPress={reset}>
             <LinearGradient
-              colors={["#FF8A00", "#FFD600"]}
+              colors={["#b90202", "#db0202da"]}
               style={styles.buttonGradient}
             >
-              <Text style={styles.buttonText}>Jogar</Text>
+              <Text style={styles.buttonText}>Start</Text>
             </LinearGradient>
           </TouchableOpacity>
         </Link>
 
         <Image
-          source={require("@/assets/images/bird.gif")}
+          source={require("@/assets/images/P.png")}
           style={styles.bird}
         />
       </SafeAreaView>
-      <MovingBackground />
     </ImageBackground>
   );
 }
@@ -65,9 +64,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   title: {
-    fontSize: 50,
+    fontSize: 90,
     marginTop: 30,
-    fontFamily: "LuckiestGuy",
+    fontFamily: "Pirata",
     textShadowColor: "rgba(0, 0, 0, 0.5)",
     textShadowOffset: {
       width: 3,
@@ -95,18 +94,18 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "white",
-    fontSize: 20,
+    fontSize: 25,
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
     textShadowColor: "black",
-    fontFamily: "LilitaOne",
+    fontFamily: "Pirata",
   },
   bird: {
-    width: 70,
-    height: 48,
+    width: BIRD.heigth * BIRD.aspectRatio,
+    height: BIRD.heigth,
     position: "absolute",
-    top: "35%",
-    left: "35%",
+    top: "40%",
+    left: "43%",
     transform: [{ rotate: "-20deg" }],
   },
 });
