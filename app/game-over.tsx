@@ -37,7 +37,7 @@ export default function GameOver() {
 
         <View style={styles.score}>
           <Image
-            source={require("@/assets/images/P.png")}
+            source={require("@/assets/images/skins/P.png")}
             style={styles.bird}
           />
           <Text style={styles.scoreText}>{score}</Text>

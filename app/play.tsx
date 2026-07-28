@@ -80,7 +80,7 @@ export default function Play() {
 
   return (
     <ImageBackground
-      source={require("@/assets/images/Ç.jpg")}
+      source={require("@/assets/images/o.jpg")}
       resizeMode="cover"
       style={styles.background}
     >
@@ -91,7 +91,7 @@ export default function Play() {
             started ? (
               <Bird />
             ) : (
-              <Image source={require("@/assets/images/P.png")}
+              <Image source={require("@/assets/images/skins/P.png")}
                 style={styles.bird}
               />
             )

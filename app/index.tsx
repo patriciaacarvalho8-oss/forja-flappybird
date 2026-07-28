@@ -10,11 +10,12 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
-  const { reset } = useGame();
+  const { reset, highscore } = useGame();
 
   return (
     <ImageBackground
@@ -33,19 +34,33 @@ export default function Home() {
           Flappy Luffy
         </GradientText>
 
-        <Link href="/play" asChild replace>
-          <TouchableOpacity style={styles.button} onPress={reset}>
-            <LinearGradient
-              colors={["#b90202", "#db0202da"]}
-              style={styles.buttonGradient}
-            >
-              <Text style={styles.buttonText}>Start</Text>
-            </LinearGradient>
-          </TouchableOpacity>
-        </Link>
+        <Text style={styles.highscore}>Melhor pontuação: {highscore}</Text>
+
+        <View style={styles.buttonContainer}>
+          <Link href="/play" asChild replace>
+            <TouchableOpacity style={styles.button} onPress={reset}>
+              <LinearGradient
+                colors={["#b90202", "#db0202da"]}
+                style={styles.buttonGradient}
+              >
+                <Text style={styles.buttonText}>Start</Text>
+              </LinearGradient>
+            </TouchableOpacity>
+          </Link>
+          <Link href="/skins" asChild replace>
+            <TouchableOpacity style={styles.button} onPress={reset}>
+              <LinearGradient
+                colors={["#b90202", "#db0202da"]}
+                style={styles.buttonGradient}
+              >
+                <Text style={styles.buttonText}>Skins</Text>
+              </LinearGradient>
+            </TouchableOpacity>
+          </Link>
+        </View>
 
         <Image
-          source={require("@/assets/images/P.png")}
+          source={require("@/assets/images/skins/P.png")}
           style={styles.bird}
         />
       </SafeAreaView>
@@ -75,10 +90,13 @@ const styles = StyleSheet.create({
     textShadowRadius: 1,
     paddingRight: 3,
   },
+  buttonContainer: {
+    position: "absolute",
+    top: "60%",
+    gap: 20
+  },
   button: {
     borderRadius: 100,
-    position: "absolute",
-    top: "50%",
     shadowColor: "black",
     shadowOffset: { width: 1, height: 2 },
     shadowOpacity: 0.5,
@@ -104,8 +122,14 @@ const styles = StyleSheet.create({
     width: BIRD.heigth * BIRD.aspectRatio,
     height: BIRD.heigth,
     position: "absolute",
-    top: "40%",
+    top: "50%",
     left: "43%",
     transform: [{ rotate: "-20deg" }],
   },
+  highscore: {
+    color: "black",
+    fontSize: 30,
+    fontFamily: "Pirata"
+
+  }
 });

@@ -53,7 +53,7 @@ export default function Bird() {
 
   return (
     <Animated.Image
-      source={require("@/assets/images/P.png")}
+      source={require("@/assets/images/skins/P.png")}
       style={[styles.bird, animatedStyle]}
     />
   );
