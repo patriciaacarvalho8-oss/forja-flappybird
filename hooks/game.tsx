@@ -18,6 +18,7 @@ interface GameContextProps {
   reset: () => void;
   gameOver: () => void;
   highscore: number;
+  coins: number;
 }
 
 const GameContext = createContext({} as GameContextProps);
@@ -30,6 +31,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [highscore, setHighscore] = useState(0);
   const [skin, setSkin] = useState("luffy");
   const [unlockedSkins, setUnlockedSkins] = useState(["luffy"]);
+  const [coins, setCoins] = useState(0);
 
   const buySkin = (skinName: string) => {
     const skinData = SKINS[skinName];
@@ -54,12 +56,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setHighscore(score);
       AsyncStorage.setItem("highscore", score.toString());
     }
+    AsyncStorage.setItem("coins", (coins + score).toString()).then(()=>setCoins((oldValue)=> oldValue + score))
   }
-
 
   useEffect(() => {
     AsyncStorage.getItem("highscore").then((value) =>
       setHighscore(+(value || 0)),
+    );
+    AsyncStorage.getItem("coins").then((value) =>
+      setCoins(+(value || 0)),
     );
 
   }, []);
@@ -76,7 +81,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       skin, 
       buySkin, 
       setSkin, 
-      unlockedSkins
+      unlockedSkins,
+      coins
     }}>
       {children}
     </GameContext.Provider>

@@ -1,58 +1,160 @@
-import { View, Text, Image, Pressable, StyleSheet, ScrollView } from "react-native";
+import { View, Text, Image, Pressable, StyleSheet, ScrollView, ImageBackground } from "react-native";
 import { useGame } from "@/hooks/game";
 import { SKINS } from "@/constants/skins";
+import { router } from "expo-router";
 
 export default function Skins() {
-  const { score, setSkin, unlockedSkins, buySkin } = useGame();
+  const { coins, setSkin, unlockedSkins, buySkin } = useGame();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Loja de Skins 🏴‍☠️</Text>
+    <ImageBackground
+      source={require("@/assets/images/l.jpg")}
+      resizeMode="cover"
+      style={styles.background}
+    >
+      <View style={styles.container}>
 
-      <Text style={styles.coins}>Moedas: {score} 🪙</Text>
+        <Pressable style={styles.backButton} onPress={() => router.replace("/")}>
+          <Text style={styles.backText}>⬅ Menu</Text>
+        </Pressable>
+        <Text style={styles.title}>Loja de Skins 🏴‍☠️</Text>
 
-      <ScrollView horizontal>
-        {Object.entries(SKINS).map(([name, data]) => {
-          const unlocked = unlockedSkins.includes(name);
+        <Text style={styles.coins}>Moedas: {coins} 🪙</Text>
 
-          return (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.scroll}
+          decelerationRate="fast"
+          snapToInterval={160}
+          snapToAlignment="center"
+          bounces={false}
 
-            <View key={name} style={styles.card}>
-              <Image source={data.image} style={styles.image} />
+        >
 
-              <Text style={styles.name}>{name}</Text>
+          {Object.entries(SKINS).map(([name, data]) => {
+            const unlocked = unlockedSkins.includes(name);
 
-              {unlocked ? (
-                <Pressable onPress={() => setSkin(name)}>
-                  <Text style={styles.use}>Usar</Text>
-                </Pressable>
-              ) : (
-                <Pressable onPress={() => buySkin(name)}>
-                  <Text style={styles.buy}>
-                    Comprar ({data.price} 🪙)
-                  </Text>
-                </Pressable>
-              )}
-            </View>
-          );
-        })}
-      </ScrollView>
-    </View>
+            return (
+              <View key={name} style={styles.card} >
+
+                <Image
+                  source={data.image}
+                  style={[
+                    styles.image,
+                    !unlocked && { opacity: 0.3 }
+                  ]}
+                />
+
+                {!unlocked && <Text style={styles.lock}>🔒</Text>}
+
+                <Text style={styles.name}>{name}</Text>
+
+                {unlocked ? (
+                  <Pressable onPress={() => setSkin(name)}>
+                    <Text style={styles.use}>Usar</Text>
+                  </Pressable>
+                ) : (
+                  <Pressable onPress={() => buySkin(name)}>
+                    <Text style={styles.buy}>
+                      {data.price} 🪙
+                    </Text>
+                  </Pressable>
+                )}
+              </View>
+            );
+          })}
+        </ScrollView>
+      </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 24, marginBottom: 10 },
-  coins: { fontSize: 18, marginBottom: 20 },
+  background: {
+    width: "100%",
+    height: "100%",
+  },
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  title: {
+    fontSize: 40,
+    fontFamily: "Pirata",
+    marginBottom: 10,
+    color: "#8B0000",
+    textTransform: "capitalize",
+  },
+  coins: {
+    fontSize: 20,
+    marginBottom: 20,
+    fontWeight: "bold",
+    color: "#ffd900d5",
+  },
   card: {
     alignItems: "center",
+    marginHorizontal: 10,
     marginBottom: 20,
-    padding: 10,
-    borderWidth: 1,
+    padding: 15,
+    borderWidth: 2,
+    borderColor: "#222",
+    borderRadius: 15,
+    backgroundColor: "#F5E6C8",
+    width: 140
   },
-  image: { width: 80, height: 80 },
-  name: { fontSize: 16 },
-  buy: { color: "green", marginTop: 5 },
-  use: { color: "blue", marginTop: 5 },
-});
+  image: {
+    width: 90,
+    height: 90,
+  },
+  name: {
+    fontSize: 25,
+    fontFamily: "Pirata",
+    textTransform: "capitalize",
+
+  },
+  buy: {
+    backgroundColor: "#28a745",
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+    color: "#fffcfc",
+    fontWeight: "bold",
+  },
+  use: {
+    color: "#ffffff",
+    fontWeight: "bold",
+    fontSize: 16,
+    backgroundColor: "#c0392b",
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+  },
+  backButton: {
+    position: "absolute",
+    top: 50,
+    left: 20,
+    backgroundColor: "#8B0000",
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+  },
+
+  backText: {
+    color: "#fff",
+    fontSize: 20,
+    fontFamily: "Pirata",
+  },
+  lock: {
+    position: "absolute",
+    top: 10,
+    right: 10,
+    fontSize: 18,
+  },
+  scroll: {
+    paddingHorizontal: 20,
+    alignItems: "center",
+  },
+}
+);
