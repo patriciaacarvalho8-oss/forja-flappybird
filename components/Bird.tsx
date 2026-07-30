@@ -2,6 +2,7 @@ import { GRAVITY } from "@/constants/animation";
 import { BIRD } from "@/constants/bird";
 import { GROUND_HEIGHT } from "@/constants/ground";
 import { useGame } from "@/hooks/game";
+import { SKINS } from "@/constants/skins";
 import { useEffect } from "react";
 import { Dimensions, StyleSheet } from "react-native";
 import Animated, {
@@ -13,7 +14,10 @@ import Animated, {
 
 export default function Bird() {
   const { height } = Dimensions.get("window");
-  const { birdY, velocity, gameOver } = useGame();
+
+
+  const { birdY, velocity, gameOver, skin } = useGame();
+
   const disabled = useSharedValue(false);
 
   const frame = useFrameCallback((frameInfo) => {
@@ -24,9 +28,11 @@ export default function Bird() {
     velocity.value += GRAVITY * t;
     birdY.value += velocity.value * t;
 
-    if (birdY.value > 
-      height - BIRD.heigth + BIRD.hitBox.bottom - GROUND_HEIGHT) {
-        disabled.value = true;
+    if (
+      birdY.value >
+      height - BIRD.heigth + BIRD.hitBox.bottom - GROUND_HEIGHT
+    ) {
+      disabled.value = true;
       runOnJS(gameOver)();
     }
 
@@ -38,7 +44,6 @@ export default function Bird() {
 
   useEffect(() => {
     frame.setActive(true);
-
     return () => frame.setActive(false);
   }, [frame]);
 
@@ -46,16 +51,16 @@ export default function Bird() {
     transform: [
       { translateY: birdY.value },
       {
-        rotate: `${(velocity.value / 1000) * 90}deg`,
+        rotate: `${Math.max(-30, Math.min(30, (velocity.value / 1000) * 90))}deg`
       },
     ],
   }));
 
   return (
-    <Animated.Image
-      source={require("@/assets/images/skins/P.png")}
-      style={[styles.bird, animatedStyle]}
-    />
+     <Animated.Image
+    source={SKINS[skin as keyof typeof SKINS].image}
+    style={[styles.bird, animatedStyle]} 
+  />
   );
 }
 
@@ -66,5 +71,6 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 0,
     left: BIRD.x,
+    resizeMode: "contain",
   },
 });

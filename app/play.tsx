@@ -19,6 +19,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { SKINS } from "@/constants/skins";
 
 interface Obstacle {
   id: string;
@@ -32,6 +33,7 @@ export default function Play() {
   const { velocity, score, setScore } = useGame();
   const [obstacles, setObstacles] = useState([] as Obstacle[]);
   const [started, setStarted] = useState(false)
+  const { skin } = useGame();
 
   const jumpSound = useAudioPlayer(require("@/assets/audios/luffy.mp3"));
   const pointSound = useAudioPlayer(require("@/assets/audios/point.mp3"));
@@ -79,20 +81,22 @@ export default function Play() {
   }, [started]);
 
   return (
+
     <ImageBackground
       source={require("@/assets/images/o.jpg")}
       resizeMode="cover"
       style={styles.background}
     >
-       <BackgroundSound source={require("@/assets/audios/l.mp3")} />
+      <BackgroundSound source={require("@/assets/audios/l.mp3")} />
       <Pressable onPress={handleJump} style={styles.background}>
         <SafeAreaView style={styles.screen}>
           {
             started ? (
               <Bird />
             ) : (
-              <Image source={require("@/assets/images/skins/P.png")}
-                style={styles.bird}
+              <Image
+                source={SKINS[skin as keyof typeof SKINS].image}
+                style={styles.player}
               />
             )
           }
@@ -153,7 +157,7 @@ const styles = StyleSheet.create({
     textShadowRadius: 1,
     color: "white",
   },
-  bird: {
+  player: {
     width: BIRD.heigth * BIRD.aspectRatio,
     height: BIRD.heigth,
     position: "absolute",
@@ -161,4 +165,5 @@ const styles = StyleSheet.create({
     top: height / 2
 
   },
+
 });

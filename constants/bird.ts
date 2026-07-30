@@ -1,5 +1,5 @@
 export const BIRD ={
-    heigth: 48,
+    heigth: 40,
     aspectRatio: 794/ 858,
     x : 100,
 

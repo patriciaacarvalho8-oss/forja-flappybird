@@ -1,9 +1,10 @@
-import { SKINS } from "@/constants/skins";
+import { SkinName, SKINS } from "@/constants/skins";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import { Dimensions } from "react-native";
 import { SharedValue, useSharedValue } from "react-native-reanimated";
+
 
 
 interface GameContextProps {
@@ -29,18 +30,37 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const velocity = useSharedValue(0);
   const [score, setScore] = useState(0);
   const [highscore, setHighscore] = useState(0);
+  const changeSkin = (newSkin: string) => {
+    setSkin(newSkin);
+    AsyncStorage.setItem("skin", newSkin);
+  };
   const [skin, setSkin] = useState("luffy");
   const [unlockedSkins, setUnlockedSkins] = useState(["luffy"]);
   const [coins, setCoins] = useState(0);
 
-  const buySkin = (skinName: string) => {
-    const skinData = SKINS[skinName];
 
-    if (score >= skinData.price) {
-      setScore(score - skinData.price);
-      setUnlockedSkins([...unlockedSkins, skinName]);
+
+  const buySkin = (skinName: string) => {
+    const skinData = SKINS[skinName as SkinName];
+
+    if (!skinData) return;
+
+    if (unlockedSkins.includes(skinName)) return;
+
+    if (coins >= skinData.price) {
+      const newCoins = coins - skinData.price;
+      const newUnlocked = [...unlockedSkins, skinName];
+
+      setCoins(newCoins);
+      setUnlockedSkins(newUnlocked);
+
+      AsyncStorage.setItem("skins", JSON.stringify(newUnlocked));
+      AsyncStorage.setItem("coins", newCoins.toString());
+
+      console.log("Comprou:", skinName);
+
     } else {
-      console.log("Moedas insuficientes");
+      console.log("Score insuficiente");
     }
   };
 
@@ -51,21 +71,32 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }
 
   function gameOver() {
+    const newCoins = coins + score;
     router.replace("/game-over");
     if (score > highscore) {
       setHighscore(score);
       AsyncStorage.setItem("highscore", score.toString());
     }
-    AsyncStorage.setItem("coins", (coins + score).toString()).then(()=>setCoins((oldValue)=> oldValue + score))
+    AsyncStorage.setItem("coins", newCoins.toString());
+    setCoins(newCoins);
   }
 
   useEffect(() => {
     AsyncStorage.getItem("highscore").then((value) =>
       setHighscore(+(value || 0)),
     );
+
     AsyncStorage.getItem("coins").then((value) =>
       setCoins(+(value || 0)),
     );
+
+    AsyncStorage.getItem("skins").then((value) => {
+      if (value) setUnlockedSkins(JSON.parse(value));
+    });
+
+    AsyncStorage.getItem("skin").then((value) => {
+      if (value) setSkin(value);
+    });
 
   }, []);
 
@@ -76,13 +107,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
       score,
       setScore,
       highscore,
-      reset, 
-      gameOver, 
-      skin, 
-      buySkin, 
-      setSkin, 
+      reset,
+      gameOver,
+      skin,
+      buySkin,
+      setSkin: changeSkin,
       unlockedSkins,
-      coins
+      coins,
     }}>
       {children}
     </GameContext.Provider>

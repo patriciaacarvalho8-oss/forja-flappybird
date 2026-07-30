@@ -4,9 +4,13 @@ import { SKINS } from "@/constants/skins";
 import { router } from "expo-router";
 
 export default function Skins() {
-  const { coins, setSkin, unlockedSkins, buySkin } = useGame();
+  const { coins, setSkin, unlockedSkins, buySkin, skin} = useGame();
+  
 
   return (
+
+
+
     <ImageBackground
       source={require("@/assets/images/l.jpg")}
       resizeMode="cover"
@@ -19,14 +23,18 @@ export default function Skins() {
         </Pressable>
         <Text style={styles.title}>Loja de Skins 🏴‍☠️</Text>
 
-        <Text style={styles.coins}>Moedas: {coins} 🪙</Text>
+        <Text style={styles.coins}> {coins}  </Text>
+        <Image
+                      source={require("@/assets/images/be.gif")}
+                      style={styles.scoreImage}
+                    />
 
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.scroll}
           decelerationRate="fast"
-          snapToInterval={160}
+          snapToInterval={120}
           snapToAlignment="center"
           bounces={false}
 
@@ -52,7 +60,9 @@ export default function Skins() {
 
                 {unlocked ? (
                   <Pressable onPress={() => setSkin(name)}>
-                    <Text style={styles.use}>Usar</Text>
+                    <Text style={styles.use}>
+                      {skin === name ? "Usando" : "Usar"}
+                    </Text>
                   </Pressable>
                 ) : (
                   <Pressable onPress={() => buySkin(name)}>
@@ -74,24 +84,27 @@ const styles = StyleSheet.create({
   background: {
     width: "100%",
     height: "100%",
+    overflow: "hidden"
   },
   container: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center"
+    paddingTop: 100,
   },
   title: {
     fontSize: 40,
     fontFamily: "Pirata",
     marginBottom: 10,
-    color: "#8B0000",
+    color: "#000000",
     textTransform: "capitalize",
   },
   coins: {
-    fontSize: 20,
-    marginBottom: 20,
-    fontWeight: "bold",
-    color: "#ffd900d5",
+    position: "absolute",
+    top: 20,
+    right: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
   },
   card: {
     alignItems: "center",
@@ -102,11 +115,11 @@ const styles = StyleSheet.create({
     borderColor: "#222",
     borderRadius: 15,
     backgroundColor: "#F5E6C8",
-    width: 140
+    width: 100
   },
   image: {
-    width: 90,
-    height: 90,
+    width: 50,
+    height: 50,
   },
   name: {
     fontSize: 25,
@@ -130,6 +143,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
+    textTransform: "capitalize",
   },
   backButton: {
     position: "absolute",
@@ -156,5 +170,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     alignItems: "center",
   },
+  scoreImage: {
+  position: "absolute",
+  top: 20,
+  right: 20,
+  width: 20,
+  height: 20,
+},
 }
 );
